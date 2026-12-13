@@ -64,7 +64,6 @@
 [gh-OuincheWinch]: https://img.shields.io/badge/OuincheWinch-17a2b8?style=flat-square&logo=github&logoColor=white
 [gh-OzzyGT]: https://img.shields.io/badge/OzzyGT-lightgrey?style=flat-square&logo=huggingface&logoColor=white
 [gh-Pixfanthav]: https://img.shields.io/badge/Pixfanthav-lightgrey?style=flat-square&logo=huggingface&logoColor=white
-[gh-Playtime--AI]: https://img.shields.io/badge/Playtime--AI-lightgrey?style=flat-square&logo=huggingface&logoColor=white
 [gh-pmczip]: https://img.shields.io/badge/pmczip-lightgrey?style=flat-square&logo=huggingface&logoColor=white
 [gh-RBXLSP]: https://img.shields.io/badge/RBXLSP-lightgrey?style=flat-square&logo=huggingface&logoColor=white
 [gh-RunningHubAI]: https://img.shields.io/badge/RunningHubAI-lightgrey?style=flat-square&logo=huggingface&logoColor=white

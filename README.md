@@ -242,7 +242,7 @@ Everything here trades sampling steps for fidelity. The official model is **50 s
 
 ### ▣ The lineage
 
-Most few-step builds descend from one SFT DMD chain; the MFD, 12-step, 16-step and Base DMD2 lines are independent.
+Most few-step builds descend from one SFT DMD chain; the MFD, 12-step, 16-step, Base DMD2 and Helives anime lines are independent.
 
 ```text
 OpenMOSS-Team/MOSS-Image-SFT   50 steps · CFG 3 · shift 5
@@ -256,7 +256,12 @@ OpenMOSS-Team/MOSS-Image-SFT   50 steps · CFG 3 · shift 5
         └─► Coffmeteor Turbo Lite          16 steps · CFG 1  (independent, beta)
 
 OpenMOSS-Team/MOSS-Image-Base  50 steps · CFG 3 · shift 5
-        └─► data-archetype DMD2           8 steps · CFG 1  (rank 128, shift 4.4817)
+        ├─► data-archetype DMD2           8 steps · CFG 1  (rank 128, shift 4.4817)
+        └─► Helives Base anime tuned      8 steps · CFG 1  (warm start from heal, then Base)
+
+KBlueLeaf/MOSS-Image-heal      finetune · anime
+        └─► Helives heal turbo            8 steps · CFG 1  (eDMD + LADD, rank 128)
+                 └─► Helives Base anime   re-adapted to Base; not interchangeable
 ```
 
 The [IDM card](https://huggingface.co/akhaliq/MOSS-Image-IDM-2-Steps) documents the chain and an honest regression: its **v2 edit continuation degraded general text-to-image**, so v1 export 750 is the recommended T2I checkpoint. The 8-step DMD repos are marked work-in-progress by their author. Pick one family and keep its sampling settings.
@@ -275,6 +280,8 @@ A dash in **Precision** means the card does not state a dtype for the adapter.
 | **SFT 8-step DMD** | 8 | ![bf16][badge-bf16] | 1.19 GB | [![][gh-lodestones]](https://huggingface.co/lodestones/MOSS-Image-SFT-8-steps-dmd) | Reference data-space DMD distill; `lora.safetensors`, `lora_latest.safetensors`, generator and full transformer. 23.98 GB repo. |
 | **Base 8-step DMD** | 8 | ![bf16][badge-bf16] | 1.19 GB | [![][gh-lodestones]](https://huggingface.co/lodestones/MOSS-Image-Base-8-steps-dmd) | The same distillation built on Base rather than SFT; ships `lora_dmd2.safetensors`. |
 | **Base DMD2 8-step** | 8 | ![bf16][badge-bf16] | 1.01 GB | [![][gh-data--archetype]](https://huggingface.co/data-archetype/moss_image_base_dmd2) | Rank-128 distribution-matching distillation on **Base**, CFG 1 with no negative prompt and a fresh-noise `lcm` sampler at shift **4.4817**. ComfyUI and PEFT adapters are the same weights; load with the **bypass** LoRA loader, not the standard one, and use the bundled 8-step workflow. |
+| **Heal 8-step anime turbo** | 8 | — | 1.19 GB | [![][gh-Helives]](https://huggingface.co/Helives/MOSS-Image-heal-8-Step-Turbo-LoRA) | Rank-128 eDMD + LADD + Precise-Teacher distillation on **[heal](#finetune)**, trained on 12,119 original anime images. Only for heal — Base/SFT shift colour. v1 `ladd600`, euler, CFG 1, shift 5, 1536², no trigger. The card warns its >100% chroma/detail figures come from closer framing, not a better base. Apache-2.0. |
+| **Base 8-step anime turbo** | 8 | — | 1.19 GB × 2 | [![][gh-Helives]](https://huggingface.co/Helives/MOSS-Image-Base-8-step-Turbo-lora-ANIME-TUNED) | Same algorithm warm-started from the heal checkpoint, then re-distilled on **Base**; not interchangeable with the row above. v1a keeps LADD (neutral colour, finer lines), v1b drops it for pure eDMD (more saturated). euler, CFG 1, shift 5, 1536²; exact 8-step σ schedule published for `ManualSigmas`. Apache-2.0. |
 | **Turbo MFD** | 4–8 | ![bf16][badge-bf16] | 0.08 GB × 5 | [![][gh-congruency]](https://huggingface.co/congruency/MOSS-Image-Turbo-MFD) | Mean Flow Distillation. Base v0.1 and SFT v0.1 (50 aux / 20 student), SFT v0.2 (12 aux / 6 student). `.comfy.safetensors` builds included. |
 | **12-step turbo LoRA** | 12 | — | 0.28 GB × 3 | [![][gh-anyMODE]](https://huggingface.co/anyMODE/moss-image-12step-turbo-lora) | Independent rank-64 distillation on **SFT**: a frozen 5.2B teacher at 24 steps / CFG 3 → 12 steps at CFG 1, with CFG-Zero\* negative projection and differential guidance. ComfyUI `simple` scheduler, Euler/flow, strength 1.0. Three files — the `_weightsx2` variant is recommended on any loader, the standard export carries α=128, and the PEFT file is for continual training. Apache-2.0. |
 | **Turbo Lite 16step-cfg1** | 16 | ![bf16][badge-bf16] ![fp8][badge-fp8] | 0.59 GB | [![][gh-Coffmeteor]](https://huggingface.co/Coffmeteor/MOSS-Image-Turbo) | Beta rank-128 LoRA, CFG 1, Euler/simple, shift 5, strength 1.0. Also ships 10.16 GB BF16 and 5.41 GB FP8 merged DiTs plus workflows. The card says anatomy is **not** improved. |
@@ -320,7 +327,6 @@ Style, character, control, edit and fix adapters for the 5B DiT. Grouped by type
 | **Tendou Aris** | ![Character][ltype-character] | ![bf16][badge-bf16] | 0.20 GB | [![][gh-Te2douNin9]](https://huggingface.co/Te2douNin9/MOSS-Image-TendouAris) | Blue Archive character enhancer preserving face shape and halo; trigger `tendou_aris_moss`. |
 | **Kei r4 / NL-1.3** | ![Character][ltype-character] | ![bf16][badge-bf16] | 0.20 / 0.15 / 0.40 / 0.30 GB | [![][gh-Te2douNin9]](https://huggingface.co/Te2douNin9/MOSS-Image-Kei) | Four checkpoints now: the r4 ComfyUI/LyCORIS pair at strength 0.9 and the newer **NL-1.3** `moss-kei-nlr3-1410-*` ComfyUI/native pair. Trigger `tendou_kei_moss`. r4 needs Tendou Aris stacked to fix the halo; NL-1.3 works alone and also fixes the ringed eyes. |
 | **EndField** | ![Character][ltype-character] | ![bf16][badge-bf16] | 0.20 GB | [![][gh-ShiyumeMeguri]](https://huggingface.co/ShiyumeMeguri/MossImage-EndField) | Rank-32 Arknights: Endfield style; the examples pair it with a 4-step speed LoRA at strength 1.0. |
-| **Mikayla Demaiter** | ![Character][ltype-character] | ![bf16][badge-bf16] | 0.15 / 0.07 GB | [![][gh-Playtime--AI]](https://huggingface.co/Playtime-AI/MOSS-Image-Mikayla_Demaiter) | v2 and v1 likeness checkpoints; trigger `Mikayla Demaiter`. |
 |  |  |  |  |  |  |
 | **Beauty LoRA** | ![Style][ltype-style] | ![bf16][badge-bf16] | 0.07 GB × 4 | [![][gh-axiomofmind]](https://huggingface.co/axiomofmind/Moss-image-beauty-lora) | Editorial beauty portraiture; rank 16, trigger `moss_beauty_style`. Root is the 2,000-step / 176-image checkpoint, `alternative-checkpoint-1750/` the narrower 149-image one. Both diffusers and ComfyUI formats. |
 | **Beauty LoRA GGUF** | ![Style][ltype-style] | ![F16][badge-f16] | 0.07 GB × 2 | [![][gh-axiomofmind]](https://huggingface.co/axiomofmind/Moss-image-beauty-lora-GGUF) | F16 GGUF conversions of both Beauty checkpoints for the [SFT GGUF base](#quant-gguf); adapter strength stays adjustable. Adapter only, no DiT/TE/VAE inside. |
@@ -342,7 +348,7 @@ Style, character, control, edit and fix adapters for the 5B DiT. Grouped by type
 | **NSFW uncensored** | ![NSFW][ltype-nsfw] | ![bf16][badge-bf16] | 27.41 GB repo | ⚠️ [![][gh-Ansh92928219]](https://huggingface.co/Ansh92928219/Moss-image-nsfw-uncensored-lora?not-for-all-audiences=true) | Adult-only, gated on Hugging Face; trigger `moss_xvstyle`. The repo also carries a full merged diffusers model, which is why its byte total is large. |
 
 > [!NOTE]
-> The **Color-Depth Control** weights now live only in the Comfy-Org repack: the original `darask0` repo started returning 401 on 2026-11-10. The transparent-background LoRA is the only one here that needs a different VAE — [trmz/flux2-klein-alpha](https://huggingface.co/trmz/flux2-klein-alpha) decodes the fourth channel.
+> The **Color-Depth Control** weights now live only in the Comfy-Org repack: the original `darask0` repo started returning 401 on 2026-11-10. The **Mikayla Demaiter** character LoRA from `Playtime-AI` went private on 2026-12-13 with no public mirror, so its row was removed. The transparent-background LoRA is the only one here that needs a different VAE — [trmz/flux2-klein-alpha](https://huggingface.co/trmz/flux2-klein-alpha) decodes the fourth channel.
 
 <p id="lora-control" align="center">· · · · · · · · · · · · · ·</p>
 
@@ -373,7 +379,7 @@ MOSS-Image conditions on **Qwen3.5 9B**, the largest single component at **16.79
 
 | Name | Base | Precision | Size | Links | Notes |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| **Mini encoder (0.8B / 2B / 4B)** | Qwen3.5 0.8B / 2B / 4B | ![int8][badge-int8] ![w4a8][badge-w4a8] | 12.50 GB | [![][gh-cyberlangke]](https://huggingface.co/cyberlangke/moss-image-mini-encoder) | Students are frozen; only a per-token linear projection into the DiT's 4096-dim space is trained. Five pre-quantized student weights plus matching `*_linear.safetensors` adapters. Needs the [custom nodes](https://github.com/1cyberlangke1/moss-image-mini-encoder); the card publishes an 8-tier × 10-prompt cosine/timing matrix. |
+| **Mini encoder (0.8B / 2B / 4B)** | Qwen3.5 0.8B / 2B / 4B; Gemma-3-270M; LFM2-350M | ![int8][badge-int8] ![w4a8][badge-w4a8] | 13.95 GB | [![][gh-cyberlangke]](https://huggingface.co/cyberlangke/moss-image-mini-encoder) | Students are frozen; only a per-token linear projection into the DiT's 4096-dim space is trained. Seven **matched** adapters (bf16/int8/w4a8) plus five ready-to-drop pre-quantized student weights, and newer Gemma-3-270M / LFM2-350M joint LoRA + projection tiers. Needs the [custom nodes](https://github.com/1cyberlangke1/moss-image-mini-encoder); the card reports cos 0.85–0.90 by tier and warns that proper nouns degrade with size and 0.8B misrenders single Chinese characters in long layout JSON. |
 | **Moqs 2B** | Qwen3.5 2B | ![bf16][badge-bf16] | 3.85 GB | [![][gh-nebulette]](https://huggingface.co/nebulette/moss-image-2b-encoder) | Feature-projection encoder with tokenizer and preprocessor configs. The card frames it as a dataset rebuild covering tags and natural-language captions, so existing LoRAs are expected to work out of the box. |
 | **MLX Q8-G64 text encoder** | Qwen3.5 9B | ![int8][badge-int8] | 10.04 GB | [![][gh-Ouinche]](https://huggingface.co/Ouinche/moss-image-qwen3.5-te-mlx-q8g64) | Apple MLX 8-bit affine (`group_size=64`) for 16 GB Apple Silicon Macs; **Gated DeltaNet recurrent projections stay bf16** to preserve the delta-rule state. Reported 17 s cold / ~4 s warm prompt encoding vs 61 s on CPU, 10 GB peak vs 19 GB, cosine 0.9995. Built for [DiffusionBear](https://github.com/OuincheWinch/DiffusionBear). |
 | **Comfy-Org w4a8 GPTQ TE** | Qwen3.5 9B | ![w4a8][badge-w4a8] | 7.34 GB | [![][gh-Comfy--Org]](https://huggingface.co/Comfy-Org/MOSS-Image/resolve/main/text_encoders/qwen3.5_9b_w4a8_gptq.safetensors) | The cheapest ready-to-use text encoder from the [official repack](#official-comfy); no retraining or projection. |
@@ -559,7 +565,6 @@ new number.
 [gh-OuincheWinch]: https://img.shields.io/badge/OuincheWinch-17a2b8?style=flat-square&logo=github&logoColor=white
 [gh-OzzyGT]: https://img.shields.io/badge/OzzyGT-lightgrey?style=flat-square&logo=huggingface&logoColor=white
 [gh-Pixfanthav]: https://img.shields.io/badge/Pixfanthav-lightgrey?style=flat-square&logo=huggingface&logoColor=white
-[gh-Playtime--AI]: https://img.shields.io/badge/Playtime--AI-lightgrey?style=flat-square&logo=huggingface&logoColor=white
 [gh-pmczip]: https://img.shields.io/badge/pmczip-lightgrey?style=flat-square&logo=huggingface&logoColor=white
 [gh-RBXLSP]: https://img.shields.io/badge/RBXLSP-lightgrey?style=flat-square&logo=huggingface&logoColor=white
 [gh-RunningHubAI]: https://img.shields.io/badge/RunningHubAI-lightgrey?style=flat-square&logo=huggingface&logoColor=white

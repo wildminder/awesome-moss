@@ -24,7 +24,6 @@ Style, character, control, edit and fix adapters for the 5B DiT. Grouped by type
 | **Tendou Aris** | ![Character][ltype-character] | ![bf16][badge-bf16] | 0.20 GB | [![][gh-Te2douNin9]](https://huggingface.co/Te2douNin9/MOSS-Image-TendouAris) | Blue Archive character enhancer preserving face shape and halo; trigger `tendou_aris_moss`. |
 | **Kei r4 / NL-1.3** | ![Character][ltype-character] | ![bf16][badge-bf16] | 0.20 / 0.15 / 0.40 / 0.30 GB | [![][gh-Te2douNin9]](https://huggingface.co/Te2douNin9/MOSS-Image-Kei) | Four checkpoints now: the r4 ComfyUI/LyCORIS pair at strength 0.9 and the newer **NL-1.3** `moss-kei-nlr3-1410-*` ComfyUI/native pair. Trigger `tendou_kei_moss`. r4 needs Tendou Aris stacked to fix the halo; NL-1.3 works alone and also fixes the ringed eyes. |
 | **EndField** | ![Character][ltype-character] | ![bf16][badge-bf16] | 0.20 GB | [![][gh-ShiyumeMeguri]](https://huggingface.co/ShiyumeMeguri/MossImage-EndField) | Rank-32 Arknights: Endfield style; the examples pair it with a 4-step speed LoRA at strength 1.0. |
-| **Mikayla Demaiter** | ![Character][ltype-character] | ![bf16][badge-bf16] | 0.15 / 0.07 GB | [![][gh-Playtime--AI]](https://huggingface.co/Playtime-AI/MOSS-Image-Mikayla_Demaiter) | v2 and v1 likeness checkpoints; trigger `Mikayla Demaiter`. |
 |  |  |  |  |  |  |
 | **Beauty LoRA** | ![Style][ltype-style] | ![bf16][badge-bf16] | 0.07 GB × 4 | [![][gh-axiomofmind]](https://huggingface.co/axiomofmind/Moss-image-beauty-lora) | Editorial beauty portraiture; rank 16, trigger `moss_beauty_style`. Root is the 2,000-step / 176-image checkpoint, `alternative-checkpoint-1750/` the narrower 149-image one. Both diffusers and ComfyUI formats. |
 | **Beauty LoRA GGUF** | ![Style][ltype-style] | ![F16][badge-f16] | 0.07 GB × 2 | [![][gh-axiomofmind]](https://huggingface.co/axiomofmind/Moss-image-beauty-lora-GGUF) | F16 GGUF conversions of both Beauty checkpoints for the [SFT GGUF base](#quant-gguf); adapter strength stays adjustable. Adapter only, no DiT/TE/VAE inside. |
@@ -46,7 +45,7 @@ Style, character, control, edit and fix adapters for the 5B DiT. Grouped by type
 | **NSFW uncensored** | ![NSFW][ltype-nsfw] | ![bf16][badge-bf16] | 27.41 GB repo | ⚠️ [![][gh-Ansh92928219]](https://huggingface.co/Ansh92928219/Moss-image-nsfw-uncensored-lora?not-for-all-audiences=true) | Adult-only, gated on Hugging Face; trigger `moss_xvstyle`. The repo also carries a full merged diffusers model, which is why its byte total is large. |
 
 > [!NOTE]
-> The **Color-Depth Control** weights now live only in the Comfy-Org repack: the original `darask0` repo started returning 401 on 2026-11-10. The transparent-background LoRA is the only one here that needs a different VAE — [trmz/flux2-klein-alpha](https://huggingface.co/trmz/flux2-klein-alpha) decodes the fourth channel.
+> The **Color-Depth Control** weights now live only in the Comfy-Org repack: the original `darask0` repo started returning 401 on 2026-11-10. The **Mikayla Demaiter** character LoRA from `Playtime-AI` went private on 2026-12-13 with no public mirror, so its row was removed. The transparent-background LoRA is the only one here that needs a different VAE — [trmz/flux2-klein-alpha](https://huggingface.co/trmz/flux2-klein-alpha) decodes the fourth channel.
 
 <p id="lora-control" align="center">· · · · · · · · · · · · · ·</p>
 
