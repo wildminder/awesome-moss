@@ -53,6 +53,7 @@
 [gh-lodestones]: https://img.shields.io/badge/lodestones-lightgrey?style=flat-square&logo=huggingface&logoColor=white
 [gh-loyalchiiina]: https://img.shields.io/badge/loyalchiiina-17a2b8?style=flat-square&logo=github&logoColor=white
 [gh-marduk191]: https://img.shields.io/badge/marduk191-lightgrey?style=flat-square&logo=huggingface&logoColor=white
+[gh-Mathrix9008]: https://img.shields.io/badge/Mathrix9008-lightgrey?style=flat-square&logo=huggingface&logoColor=white
 [gh-mischiefaudio]: https://img.shields.io/badge/mischiefaudio-lightgrey?style=flat-square&logo=huggingface&logoColor=white
 [gh-mossloras]: https://img.shields.io/badge/mossloras-lightgrey?style=flat-square&logo=huggingface&logoColor=white
 [gh-nebulette]: https://img.shields.io/badge/nebulette-lightgrey?style=flat-square&logo=huggingface&logoColor=white
